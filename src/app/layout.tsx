@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import TanstackQuery from "@/provider/TanstackQuery";
+import OnAuthChanged from "@/provider/FirebaseAuthChange";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +29,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <TanstackQuery>
+          <OnAuthChanged>{children}</OnAuthChanged>
+        </TanstackQuery>
       </body>
     </html>
   );
