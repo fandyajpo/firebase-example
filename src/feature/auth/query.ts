@@ -11,7 +11,7 @@ import {
 export const useLoginWithEmailPassword = () => {
   const mutationKey = ["LoginWithEmailPassword"];
   const mutationFn = async () => {
-    return await signInWithEmailAndPassword(auth, "USER_EMAIL", "PASSWORD");
+    return await signInWithEmailAndPassword(auth, "USER", "PASSWORD");
   };
 
   return useMutation({
